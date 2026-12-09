@@ -1,4 +1,4 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -12,19 +12,22 @@ class NotificationScreen extends StatefulWidget {
 class _NotificationScreenState extends State<NotificationScreen> {
   final List<Map<String, String>> notifications = [
     {
-      'name': 'Anna Cruz',
+      'name': 'flowG',
       'post': 'a new photo',
-      'description': 'Anna shared a photo from the beach.',
+      'description': 'flowG shared a photo from the concert.',
+      'imageUrl': 'assets/images/flowg.jpg',
     },
     {
-      'name': 'Ben Reyes',
+      'name': 'Loonie',
       'post': 'a status',
-      'description': 'Ben updated his status.',
+      'description': 'Loonie updated his status.',
+      'imageUrl': 'assets/images/loonie.jpg',
     },
     {
-      'name': 'Carla Santos',
+      'name': 'karla Estrada',
       'post': 'a video',
-      'description': 'Carla uploaded a cooking video.',
+      'description': 'karla uploaded a cooking video.',
+      'imageUrl': 'assets/images/karla.jpg',
     },
     {
       'name': 'David Lim',
@@ -123,10 +126,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(),
         itemBuilder: (context, index) {
           final n = notifications[index];
-          return notif.Notification(
+          return CustomInformation(
             name: n['name']!,
-            post: n['post']!,
+            post: 'Posted: ${n['post']}',
             description: n['description']!,
+            imageUrl: n['imageUrl'],
           );
         },
       ),
